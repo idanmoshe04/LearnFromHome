@@ -132,7 +132,7 @@
     .hero p {
       font-size: 1.18rem;
       color: var(--text-mid);
-      max-width: 620px;
+      max-width: 1200px;
       margin: 0 auto;
       font-weight: 400;
       line-height: 2.1;
@@ -559,6 +559,50 @@
       transition: width 0.1s linear;
       border-radius: 0 0 0 2px;
     }
+
+    /* ─── PRINT ─── */
+    @media print {
+      @page { margin: 18mm 16mm; size: A4; }
+
+      * { animation: none !important; transition: none !important; }
+
+      /* הצג הכל */
+      .owl-hero, .hero h1, .hero p, .hero-divider,
+      .reveal, .tip-card, .section-header, .checklist,
+      .platforms-section, .check-item, .platform-header,
+      .platform-row, .section { opacity: 1 !important; transform: none !important; }
+
+      /* הסתר אלמנטים לא רלוונטיים */
+      .progress-bar, .floating-owl, .section-divider { display: none !important; }
+
+      * { background: white !important; box-shadow: none !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      body::before, body::after { display: none !important; }
+      .tip-card { border: 1px solid #ddd !important; }
+      .platform-row:nth-child(even) { background: #f5f5f5 !important; }
+
+      /* שחזור כפתורי פלטפורמות */
+      .platform-link { background: var(--amber-light) !important; color: var(--amber-dark) !important; border-radius: 50px !important; }
+
+      /* שחזור gradient של "Skills" בכותרת */
+      .hero h1 span { background: linear-gradient(135deg, var(--amber), var(--amber-dark)) !important; -webkit-background-clip: text !important; background-clip: text !important; -webkit-text-fill-color: transparent !important; }
+
+      /* מעברי עמוד לפי נושאים */
+      section.section { break-before: page; }
+
+      /* אל תחתוך באמצע */
+      .tip-card           { break-inside: avoid; }
+      .platform-row       { break-inside: avoid; }
+      .platform-header    { break-inside: avoid; break-after: avoid; }
+      .check-item         { break-inside: avoid; }
+      .section-header     { break-inside: avoid; break-after: avoid; }
+      .platforms-section  { break-inside: avoid-column; }
+      h2, h3              { break-after: avoid; }
+      .tips-grid          { break-inside: avoid; }
+
+      /* עיצוב לינקים */
+      a { color: var(--blue-dark) !important; text-decoration: underline !important; }
+      .platform-link { border: 1px solid var(--amber) !important; }
+    }
   </style>
 </head>
 <body>
@@ -589,8 +633,9 @@
 
       <h1>Upgrade Your <span>Skills</span></h1>
       <p>
-        העולם זז מהר, והידע שבידיים שלכם הוא הכוח הכי חזק שיש לכם. אנחנו מזמינים אתכם לקחת שבועיים של "זמן איכות" עם עצמכם – בלי נסיעות, בלי עלויות מיותרות ובקצב שלכם. רק אתם, המסך והידע שאתם צריכים כדי להגיע לשלב הבא.
-      </p>
+בתקופה המורכבת שאנחנו עוברים, כשהשגרה משתנה והעבודה מהבית הופכת לחלק בלתי נפרד מהיום-יום, היכולת לעצור רגע ולהשקיע בעצמנו היא לא פחות מעוגן של חוסן. דווקא עכשיו, כשהמציאות בחוץ מאתגרת, אנחנו מזמינים אתכם לייצר לעצמכם מרחב שקט להתפתחות אישית ומקצועית – בלי נסיעות, בביטחון של הבית ובקצב שמתאים לכם.
+
+הידע שתרכשו הוא הכוח שיעזור לכם להישאר חדים, רלוונטיים וממוקדים בשלב הבא שלכם. בואו ננצל את הזמן הזה כדי לצמוח ולהוכיח שהחוסן שלנו נבנה גם דרך הידע שאנחנו בוחרים לאמץ.      </p>
       <div class="hero-divider"></div>
     </header>
   </div>
