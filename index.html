@@ -1,0 +1,896 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Upgrade Your Skills 🚀</title>
+  <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --cream: #FAF7F2;
+      --white: #FFFFFF;
+      --amber-light: #FFF3DC;
+      --amber: #F5A623;
+      --amber-dark: #C47D0E;
+      --amber-deep: #7A4E00;
+      --brown-soft: #8B6914;
+      --blue-soft: #D6E8F7;
+      --blue: #5B9BD5;
+      --blue-dark: #2A6FA8;
+      --text-dark: #2C2010;
+      --text-mid: #5C4A2A;
+      --text-light: #9A8060;
+      --shadow-soft: 0 4px 24px rgba(100, 60, 0, 0.07);
+      --shadow-hover: 0 8px 40px rgba(100, 60, 0, 0.13);
+      --radius: 20px;
+      --radius-sm: 12px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    p, h1, h2, h3, li, .check-title, .check-desc, .platform-cell {
+      text-wrap: pretty;
+    }
+
+    h1, h2, h3 {
+      text-wrap: balance;
+    }
+
+    body {
+      font-family: 'Heebo', sans-serif;
+      background-color: var(--cream);
+      color: var(--text-dark);
+      font-size: 17px;
+      line-height: 1.75;
+      overflow-x: hidden;
+    }
+
+    /* ─── DECORATIVE BG ─── */
+    body::before {
+      content: '';
+      position: fixed;
+      top: -200px;
+      left: -200px;
+      width: 600px;
+      height: 600px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(245,166,35,0.08) 0%, transparent 70%);
+      pointer-events: none;
+      z-index: 0;
+    }
+    body::after {
+      content: '';
+      position: fixed;
+      bottom: -150px;
+      right: -150px;
+      width: 500px;
+      height: 500px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(91,155,213,0.07) 0%, transparent 70%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* ─── LAYOUT ─── */
+    .container {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 0 28px;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* ─── HERO ─── */
+    .hero {
+      padding: 72px 0 56px;
+      text-align: center;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--amber-light);
+      border: 1.5px solid rgba(245,166,35,0.3);
+      color: var(--amber-dark);
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      padding: 6px 16px;
+      border-radius: 50px;
+      margin-bottom: 28px;
+      opacity: 0;
+      animation: fadeUp 0.6s 0.2s forwards;
+    }
+
+    .owl-hero {
+      margin: 0 auto 20px;
+      opacity: 0;
+      animation: fadeUp 0.7s 0.3s forwards;
+      overflow: visible;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.4rem, 5vw, 3.6rem);
+      font-weight: 900;
+      color: var(--text-dark);
+      line-height: 1.2;
+      margin-bottom: 20px;
+      opacity: 0;
+      animation: fadeUp 0.7s 0.4s forwards;
+    }
+
+    .hero h1 span {
+      background: linear-gradient(135deg, var(--amber), var(--amber-dark));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .hero p {
+      font-size: 1.18rem;
+      color: var(--text-mid);
+      max-width: 620px;
+      margin: 0 auto;
+      font-weight: 400;
+      line-height: 2.1;
+      letter-spacing: 0.01em;
+      opacity: 0;
+      animation: fadeUp 0.7s 0.55s forwards;
+    }
+
+    .hero-divider {
+      width: 80px;
+      height: 3px;
+      background: linear-gradient(90deg, var(--amber), transparent);
+      margin: 36px auto 0;
+      border-radius: 2px;
+      opacity: 0;
+      animation: fadeUp 0.7s 0.7s forwards;
+    }
+
+    /* ─── SECTIONS ─── */
+    .section {
+      padding: 60px 0;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 36px;
+    }
+
+    .section-icon {
+      width: 48px;
+      height: 48px;
+      background: var(--amber-light);
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+      flex-shrink: 0;
+    }
+
+    .section-header h2 {
+      font-size: 1.65rem;
+      font-weight: 800;
+      color: var(--text-dark);
+      line-height: 1.3;
+    }
+
+    /* ─── TIP CARDS ─── */
+    .tips-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+
+    @media (max-width: 600px) {
+      .tips-grid { grid-template-columns: 1fr; }
+    }
+
+    .tip-card {
+      background: var(--white);
+      border-radius: var(--radius);
+      padding: 28px;
+      box-shadow: var(--shadow-soft);
+      border: 1px solid rgba(245,166,35,0.1);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .tip-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: 4px;
+      height: 100%;
+      background: linear-gradient(180deg, var(--amber), var(--amber-dark));
+      border-radius: 0 var(--radius) var(--radius) 0;
+    }
+
+    .tip-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-hover);
+    }
+
+    .tip-number {
+      width: 32px;
+      height: 32px;
+      background: var(--amber-light);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--amber-dark);
+      margin-bottom: 14px;
+    }
+
+    .tip-card h3 {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--text-dark);
+      margin-bottom: 8px;
+    }
+
+    .tip-card p {
+      font-size: 0.92rem;
+      color: var(--text-mid);
+      line-height: 1.65;
+    }
+
+    /* ─── PLATFORM TABLES ─── */
+    .platforms-wrapper {
+      display: flex;
+      flex-direction: column;
+      gap: 32px;
+    }
+
+    .platform-group {
+      background: var(--white);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow-soft);
+      border: 1px solid rgba(0,0,0,0.05);
+    }
+
+    .platform-group-header {
+      padding: 18px 28px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      letter-spacing: 0.04em;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .platform-group-header.israel {
+      background: linear-gradient(135deg, #FFF8EC, #FFF3DC);
+      color: var(--amber-deep);
+      border-bottom: 1px solid rgba(245,166,35,0.15);
+    }
+
+    .platform-group-header.world {
+      background: linear-gradient(135deg, #EDF4FC, #D6E8F7);
+      color: var(--blue-dark);
+      border-bottom: 1px solid rgba(91,155,213,0.2);
+    }
+
+    .platform-row {
+      display: grid;
+      grid-template-columns: 1.1fr 2.4fr 0.85fr;
+      gap: 0;
+      border-bottom: 1px solid rgba(0,0,0,0.04);
+      transition: background 0.2s;
+      align-items: center;
+    }
+
+    @media (max-width: 600px) {
+      .platform-row { grid-template-columns: 1fr; }
+    }
+
+    .platform-row:last-child { border-bottom: none; }
+    .platform-row:hover { background: rgba(245,166,35,0.03); }
+
+    .platform-row.header-row {
+      background: rgba(0,0,0,0.02);
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--text-light);
+      letter-spacing: 0.05em;
+    }
+
+    .platform-cell {
+      padding: 14px 20px;
+      font-size: 0.9rem;
+      line-height: 1.55;
+      color: var(--text-mid);
+      border-right: 1px solid rgba(0,0,0,0.04);
+    }
+
+    .platform-cell:last-child { border-right: none; }
+
+    .platform-cell.name {
+      font-weight: 700;
+      color: var(--text-dark);
+      font-size: 0.92rem;
+    }
+
+    .platform-cell.link-cell {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px 16px;
+    }
+
+    .platform-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--amber-light);
+      color: var(--amber-dark);
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 7px 14px;
+      border-radius: 50px;
+      text-decoration: none;
+      border: 1.5px solid rgba(245,166,35,0.25);
+      transition: all 0.22s ease;
+      white-space: nowrap;
+    }
+
+    .platform-link:hover {
+      background: var(--amber);
+      color: white;
+      border-color: var(--amber);
+      transform: translateX(-2px);
+      box-shadow: 0 4px 14px rgba(245,166,35,0.3);
+    }
+
+    .platform-link svg {
+      transition: transform 0.22s ease;
+    }
+
+    .platform-link:hover svg {
+      transform: translateX(-3px);
+    }
+
+    /* ─── CHECKLIST ─── */
+    .checklist {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .check-item {
+      background: var(--white);
+      border-radius: var(--radius-sm);
+      padding: 20px 24px;
+      box-shadow: var(--shadow-soft);
+      display: flex;
+      align-items: flex-start;
+      gap: 16px;
+      cursor: pointer;
+      border: 1.5px solid transparent;
+      transition: all 0.3s ease;
+      user-select: none;
+    }
+
+    .check-item:hover {
+      border-color: rgba(245,166,35,0.3);
+      transform: translateX(-3px);
+    }
+
+    .check-item.checked {
+      background: linear-gradient(135deg, #FFFBF0, #FFF8E6);
+      border-color: rgba(245,166,35,0.4);
+    }
+
+    .check-item.checked .check-label { opacity: 0.6; }
+    .check-item.checked .check-title { text-decoration: line-through; color: var(--text-light); }
+
+    .check-box {
+      width: 26px;
+      height: 26px;
+      border: 2px solid #D0C0A0;
+      border-radius: 8px;
+      flex-shrink: 0;
+      margin-top: 1px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.3s ease;
+      background: var(--white);
+    }
+
+    .check-item.checked .check-box {
+      background: var(--amber);
+      border-color: var(--amber);
+    }
+
+    .check-box svg {
+      opacity: 0;
+      transform: scale(0);
+      transition: all 0.25s ease;
+    }
+
+    .check-item.checked .check-box svg {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    .check-label {}
+    .check-title {
+      font-weight: 700;
+      font-size: 1rem;
+      color: var(--text-dark);
+      margin-bottom: 2px;
+      transition: all 0.3s;
+    }
+    .check-desc {
+      font-size: 0.88rem;
+      color: var(--text-light);
+    }
+
+    /* ─── FLOATING OWL ─── */
+    .floating-owl {
+      position: fixed;
+      bottom: 32px;
+      left: 32px;
+      z-index: 100;
+      cursor: pointer;
+      animation: floatBob 3s ease-in-out infinite;
+    }
+
+    .floating-owl-inner {
+      position: relative;
+      width: 68px;
+      height: 68px;
+      background: #FFF5E0;
+      border: 1.5px solid rgba(245,166,35,0.28);
+      border-radius: 50%;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .floating-owl-bubble {
+      position: absolute;
+      bottom: 50%;
+      left: calc(100% + 14px);
+      transform: translateY(50%) translateX(-6px);
+      background: var(--white);
+      border: 1.5px solid rgba(245,166,35,0.25);
+      border-radius: 16px;
+      padding: 12px 16px;
+      font-size: 0.82rem;
+      color: var(--text-mid);
+      font-weight: 500;
+      white-space: nowrap;
+      box-shadow: 0 8px 30px rgba(100,60,0,0.12);
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.3s ease;
+    }
+
+    .floating-owl-bubble::before {
+      content: '';
+      position: absolute;
+      top: 50%;
+      right: 100%;
+      transform: translateY(-50%);
+      border: 6px solid transparent;
+      border-right-color: var(--white);
+    }
+
+    .floating-owl:hover .floating-owl-bubble {
+      opacity: 1;
+      transform: translateY(50%) translateX(0);
+    }
+
+    /* ─── FOOTER ─── */
+    .footer {
+      padding: 48px 0 60px;
+      text-align: center;
+    }
+
+    .footer-owl {
+      margin: 0 auto 16px;
+    }
+
+    .footer p {
+      font-size: 0.88rem;
+      color: var(--text-light);
+    }
+
+    .footer strong {
+      color: var(--amber-dark);
+      font-weight: 700;
+    }
+
+    /* ─── DIVIDER ─── */
+    .section-divider {
+      width: 100%;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(245,166,35,0.2), transparent);
+      margin: 0;
+    }
+
+    /* ─── SCROLL REVEAL ─── */
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ─── ANIMATIONS ─── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes floatBob {
+      0%, 100% { transform: translateY(0px); }
+      50%       { transform: translateY(-10px); }
+    }
+
+    /* ─── PROGRESS BAR ─── */
+    .progress-bar {
+      position: fixed;
+      top: 0;
+      right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--amber), var(--amber-dark));
+      z-index: 999;
+      transition: width 0.1s linear;
+      border-radius: 0 0 0 2px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- SVG filter: remove white background from owl images -->
+  <svg style="display:none" aria-hidden="true">
+    <defs>
+      <filter id="owl-bg-remove" x="0" y="0" width="1" height="1">
+        <feColorMatrix type="matrix"
+          values="1 0 0 0 0
+                  0 1 0 0 0
+                  0 0 1 0 0
+                  -10 -10 -10 0 28"/>
+      </filter>
+    </defs>
+  </svg>
+
+  <!-- Progress Bar -->
+  <div class="progress-bar" id="progressBar" style="width:0%"></div>
+
+  <!-- ══════════════ HERO ══════════════ -->
+  <div class="container">
+    <header class="hero">
+      <!-- Hero Owl Image -->
+      <div class="owl-hero">
+        <img src="3FgO4.jpeg" alt="ינשוף מלווה" width="190" style="display:block; margin:0 auto; filter:url('#owl-bg-remove');">
+      </div>
+
+      <h1>Upgrade Your <span>Skills</span></h1>
+      <p>
+        העולם זז מהר, והידע שבידיים שלכם הוא הכוח הכי חזק שיש לכם. אנחנו מזמינים אתכם לקחת שבועיים של "זמן איכות" עם עצמכם – בלי נסיעות, בלי עלויות מיותרות ובקצב שלכם. רק אתם, המסך והידע שאתם צריכים כדי להגיע לשלב הבא.
+      </p>
+      <div class="hero-divider"></div>
+    </header>
+  </div>
+
+  <div class="section-divider"></div>
+
+  <!-- ══════════════ SECTION 1: TIPS ══════════════ -->
+  <div class="container">
+    <section class="section">
+      <div class="section-header reveal">
+        <div class="section-icon">💡</div>
+        <h2>ללמוד כמו מקצוענים: הקיצורים שיחסכו לכם זמן יקר</h2>
+      </div>
+
+      <div class="tips-grid">
+
+        <div class="tip-card reveal" style="transition-delay:0.05s">
+          <div class="tip-number">1</div>
+          <h3>סביבת עבודה "סטרילית"</h3>
+          <p>הגדירו פינה שקטה, נטרלו התראות בטלפון, ובצעו בדיקת טכנית (מיקרופון/מצלמה) 5 דקות לפני שמתחילים. שקט תעשייתי = ריכוז שיא.</p>
+        </div>
+
+        <div class="tip-card reveal" style="transition-delay:0.1s">
+          <div class="tip-number">2</div>
+          <h3>חוק ה-20 דקות</h3>
+          <p>טווח הקשב בדיגיטל קצר. חלקו את הלמידה למנות קטנות (Micro-Learning) של 20 דקות עם הפסקות קצרות. אל תנסו "לבלוע" קורס שלם בבת אחת.</p>
+        </div>
+
+        <div class="tip-card reveal" style="transition-delay:0.15s">
+          <div class="tip-number">3</div>
+          <h3>תהיו אקטיביים</h3>
+          <p>אל תהיו צופים פסיביים בנטפליקס. עצרו את הסרטון, תרגלו תוך כדי, וסכמו לעצמכם בסוף כל פרק: "מה התובנה הכי חשובה שלקחתי מכאן?"</p>
+        </div>
+
+        <div class="tip-card reveal" style="transition-delay:0.2s">
+          <div class="tip-number">4</div>
+          <h3>הגדרת מטרה</h3>
+          <p>לפני שצוללים, שאלו את עצמכם: "איזו מיומנות אחת אני רוצה לשכלל היום?" מטרה ברורה = תוצאה ברורה.</p>
+        </div>
+
+      </div>
+    </section>
+  </div>
+
+  <div class="section-divider"></div>
+
+  <!-- ══════════════ SECTION 2: PLATFORMS ══════════════ -->
+  <div class="container">
+    <section class="section">
+      <div class="section-header reveal">
+        <div class="section-icon">🌐</div>
+        <h2>איפה כל הקסם קורה? המקומות הכי שווים להשתדרג בהם</h2>
+      </div>
+
+      <div class="platforms-wrapper">
+
+        <!-- Israeli -->
+        <div class="platform-group reveal">
+          <div class="platform-group-header israel">
+            <span>🇮🇱</span> נבחרת המקורות מישראל — תוכן בעברית
+          </div>
+          <div class="platform-row header-row">
+            <div class="platform-cell">פלטפורמה</div>
+            <div class="platform-cell">מה לומדים?</div>
+            <div class="platform-cell link-cell">קישור</div>
+          </div>
+          <div class="platform-row">
+            <div class="platform-cell name">קמפוס IL</div>
+            <div class="platform-cell">קורסים אקדמיים ומקצועיים של המשרדים הממשלתיים והאוניברסיטאות.</div>
+            <div class="platform-cell link-cell"><a href="https://campus.gov.il/" target="_blank" rel="noopener" class="platform-link">מעבר לאתר <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 6H10M7 3L10 6L7 9" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
+          </div>
+          <div class="platform-row">
+            <div class="platform-cell name">הר הידע</div>
+            <div class="platform-cell">המרכז לוובינרים והרצאות רשת מעשירות.</div>
+            <div class="platform-cell link-cell"><a href="https://harhayeda.gov.il/webinars-digitalit/" target="_blank" rel="noopener" class="platform-link">מעבר לאתר <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 6H10M7 3L10 6L7 9" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
+          </div>
+          <div class="platform-row">
+            <div class="platform-cell name">שירות התעסוקה</div>
+            <div class="platform-cell">קורסי מחשב (אופיס), שפות ומיומנויות עבודה.</div>
+            <div class="platform-cell link-cell"><a href="https://www.taasuka.gov.il/" target="_blank" rel="noopener" class="platform-link">מעבר לאתר <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 6H10M7 3L10 6L7 9" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
+          </div>
+          <div class="platform-row">
+            <div class="platform-cell name">אקדמיית קהאן</div>
+            <div class="platform-cell">יסודות המתמטיקה, מדעים וכלכלה בגרסה ידידותית (מתורגם לעברית).</div>
+            <div class="platform-cell link-cell"><a href="https://he.khanacademy.org/" target="_blank" rel="noopener" class="platform-link">מעבר לאתר <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 6H10M7 3L10 6L7 9" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
+          </div>
+          <div class="platform-row">
+            <div class="platform-cell name">אנשים ומחשבים</div>
+            <div class="platform-cell">וובינרים מקצועיים ואירועים בתחומי ה-IT והניהול.</div>
+            <div class="platform-cell link-cell"><a href="https://www.pc.co.il/events/" target="_blank" rel="noopener" class="platform-link">מעבר לאתר <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 6H10M7 3L10 6L7 9" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
+          </div>
+        </div>
+
+        <!-- International -->
+        <div class="platform-group reveal" style="transition-delay:0.1s">
+          <div class="platform-group-header world">
+            <span>🌍</span> נבחרת המקורות מהעולם — תוכן באנגלית
+          </div>
+          <div class="platform-row header-row">
+            <div class="platform-cell">פלטפורמה</div>
+            <div class="platform-cell">מה לומדים?</div>
+            <div class="platform-cell link-cell">קישור</div>
+          </div>
+          <div class="platform-row">
+            <div class="platform-cell name">LinkedIn Learning</div>
+            <div class="platform-cell">ניהול, טכנולוגיה, שיווק וכישורים רכים.</div>
+            <div class="platform-cell link-cell"><a href="https://www.linkedin.com/learning/" target="_blank" rel="noopener" class="platform-link">מעבר לאתר <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 6H10M7 3L10 6L7 9" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
+          </div>
+          <div class="platform-row">
+            <div class="platform-cell name">Google Garage</div>
+            <div class="platform-cell">קורסים של גוגל בדיגיטל, דאטה ופיתוח קריירה.</div>
+            <div class="platform-cell link-cell"><a href="https://learndigital.withgoogle.com/" target="_blank" rel="noopener" class="platform-link">מעבר לאתר <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 6H10M7 3L10 6L7 9" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
+          </div>
+          <div class="platform-row">
+            <div class="platform-cell name">Coursera / EdX</div>
+            <div class="platform-cell">קורסים מהאוניברסיטאות המובילות (הרווארד, ייל ועוד). ניתן ללמוד בחינם ללא תעודה.</div>
+            <div class="platform-cell link-cell"><a href="https://www.coursera.org/" target="_blank" rel="noopener" class="platform-link">מעבר לאתר <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 6H10M7 3L10 6L7 9" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
+          </div>
+          <div class="platform-row">
+            <div class="platform-cell name">HubSpot Academy</div>
+            <div class="platform-cell">הכשרות "תכל'ס" בשיווק, מכירות ושירות לקוחות.</div>
+            <div class="platform-cell link-cell"><a href="https://academy.hubspot.com/" target="_blank" rel="noopener" class="platform-link">מעבר לאתר <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 6H10M7 3L10 6L7 9" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
+          </div>
+          <div class="platform-row">
+            <div class="platform-cell name">Udemy</div>
+            <div class="platform-cell">קורסים פרקטיים בכל תחום (מתכנות ועד בישול). חפשו קורסים חינמיים ומבצעים.</div>
+            <div class="platform-cell link-cell"><a href="https://www.udemy.com/" target="_blank" rel="noopener" class="platform-link">מעבר לאתר <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 6H10M7 3L10 6L7 9" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
+          </div>
+          <div class="platform-row">
+            <div class="platform-cell name">Canva School</div>
+            <div class="platform-cell">איך לעצב מצגות וגרפיקה כמו מקצוענים.</div>
+            <div class="platform-cell link-cell"><a href="https://www.canva.com/designschool/" target="_blank" rel="noopener" class="platform-link">מעבר לאתר <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 6H10M7 3L10 6L7 9" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
+          </div>
+          <div class="platform-row">
+            <div class="platform-cell name">DeepLearning.AI</div>
+            <div class="platform-cell">ה-מקום ללמוד על בינה מלאכותית (AI) מהמובילים בתחום.</div>
+            <div class="platform-cell link-cell"><a href="https://www.deeplearning.ai/" target="_blank" rel="noopener" class="platform-link">מעבר לאתר <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 6H10M7 3L10 6L7 9" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
+          </div>
+          <div class="platform-row">
+            <div class="platform-cell name">YouTube Learning</div>
+            <div class="platform-cell">פלייליסטים לימודיים מסוננים מבית YouTube.</div>
+            <div class="platform-cell link-cell"><a href="https://www.youtube.com/learning" target="_blank" rel="noopener" class="platform-link">מעבר לאתר <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 6H10M7 3L10 6L7 9" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
+          </div>
+          <div class="platform-row">
+            <div class="platform-cell name">Eventbrite Online</div>
+            <div class="platform-cell">מנוע חיפוש עולמי לוובינרים והרצאות בלייב.</div>
+            <div class="platform-cell link-cell"><a href="https://www.eventbrite.com/d/online/events/" target="_blank" rel="noopener" class="platform-link">מעבר לאתר <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 6H10M7 3L10 6L7 9" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+  </div>
+
+  <div class="section-divider"></div>
+
+  <!-- ══════════════ SECTION 3: CHECKLIST ══════════════ -->
+  <div class="container">
+    <section class="section">
+      <div class="section-header reveal">
+        <div class="section-icon">✅</div>
+        <h2>צ'ק-ליסט אישי: אתם בדרך להצלחה!</h2>
+      </div>
+
+      <div class="checklist">
+
+        <div class="check-item reveal" onclick="toggleCheck(this)" style="transition-delay:0.05s">
+          <div class="check-box">
+            <svg width="14" height="11" viewBox="0 0 14 11" fill="none">
+              <path d="M1 5L5.5 9.5L13 1" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <div class="check-label">
+            <div class="check-title">סימנתי מטרה</div>
+            <div class="check-desc">אני יודע מה אני רוצה ללמוד השבוע.</div>
+          </div>
+        </div>
+
+        <div class="check-item reveal" onclick="toggleCheck(this)" style="transition-delay:0.1s">
+          <div class="check-box">
+            <svg width="14" height="11" viewBox="0 0 14 11" fill="none">
+              <path d="M1 5L5.5 9.5L13 1" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <div class="check-label">
+            <div class="check-title">שריינתי זמן</div>
+            <div class="check-desc">חסמתי לעצמי 30 דקות ביומן (זה קדוש!).</div>
+          </div>
+        </div>
+
+        <div class="check-item reveal" onclick="toggleCheck(this)" style="transition-delay:0.15s">
+          <div class="check-box">
+            <svg width="14" height="11" viewBox="0 0 14 11" fill="none">
+              <path d="M1 5L5.5 9.5L13 1" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <div class="check-label">
+            <div class="check-title">בחרתי פלטפורמה</div>
+            <div class="check-desc">מצאתי את המקום שמתאים לי ברשימה למעלה.</div>
+          </div>
+        </div>
+
+        <div class="check-item reveal" onclick="toggleCheck(this)" style="transition-delay:0.2s">
+          <div class="check-box">
+            <svg width="14" height="11" viewBox="0 0 14 11" fill="none">
+              <path d="M1 5L5.5 9.5L13 1" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <div class="check-label">
+            <div class="check-title">מתחילים ליישם</div>
+            <div class="check-desc">מחר בבוקר אני כבר משתמש במשהו אחד חדש שלמדתי.</div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+  </div>
+
+  <!-- ══════════════ FOOTER ══════════════ -->
+  <footer class="footer">
+    <!-- Small footer owl -->
+    <div class="footer-owl">
+      <img src="3FgO4.jpeg" alt="ינשוף" width="52" height="52" style="object-fit:contain; display:block; margin:0 auto; filter:url('#owl-bg-remove');">
+    </div>
+    <p>בהצלחה בלמידה! <strong>אתם יכולים.</strong> 🦉</p>
+  </footer>
+
+  <!-- ══════════════ FLOATING OWL ══════════════ -->
+  <div class="floating-owl" id="floatingOwl">
+    <div class="floating-owl-inner">
+      <div class="floating-owl-bubble" id="owlBubble">זוכרים: 20 דקות, ואז הפסקה! 🍵</div>
+      <img src="3FgO4.jpeg" alt="ינשוף" style="width:60px; height:60px; object-fit:contain; filter:url('#owl-bg-remove');">
+    </div>
+  </div>
+
+  <script>
+    // ─── Scroll Reveal ───
+    const reveals = document.querySelectorAll('.reveal');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -30px 0px' });
+    reveals.forEach(el => observer.observe(el));
+
+    // ─── Progress Bar ───
+    window.addEventListener('scroll', () => {
+      const scrollTop = window.scrollY;
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const pct = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+      document.getElementById('progressBar').style.width = pct + '%';
+    });
+
+    // ─── Checklist toggle ───
+    function toggleCheck(el) {
+      el.classList.toggle('checked');
+      updateOwlTip();
+    }
+
+    // ─── Owl tips ───
+    const tips = [
+      'זוכרים: 20 דקות, ואז הפסקה! 🍵',
+      'נסו ללמוד כל יום באותה שעה 📅',
+      'הסבירו מה למדתם למישהו אחר 🗣️',
+      'שתו מים! גם המוח צריך הידרציה 💧',
+      'כתבו הערות – הכתיבה מחזקת זיכרון ✍️',
+    ];
+    let tipIndex = 0;
+
+    function updateOwlTip() {
+      const checked = document.querySelectorAll('.check-item.checked').length;
+      const bubble = document.getElementById('owlBubble');
+      if (checked === 4) {
+        bubble.textContent = 'כל הכבוד! השלמתם את הצ\'ק-ליסט! 🎉';
+      }
+    }
+
+    // Rotate tips every 8 seconds
+    setInterval(() => {
+      tipIndex = (tipIndex + 1) % tips.length;
+      const bubble = document.getElementById('owlBubble');
+      const checked = document.querySelectorAll('.check-item.checked').length;
+      if (checked < 4) {
+        bubble.textContent = tips[tipIndex];
+      }
+    }, 8000);
+
+    // Show bubble briefly on load
+    setTimeout(() => {
+      const bubble = document.getElementById('owlBubble');
+      bubble.style.opacity = '1';
+      bubble.style.transform = 'translateY(50%) translateX(0)';
+      setTimeout(() => {
+        bubble.style.opacity = '';
+        bubble.style.transform = '';
+      }, 3500);
+    }, 2000);
+  </script>
+
+</body>
+</html>
